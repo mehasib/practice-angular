@@ -1,22 +1,17 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { IProduct } from '../models/product.model';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
-import { map } from 'rxjs';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service()
 export class ProductService {
   router = inject(Router);
   http = inject(HttpClient);
   baseUrl = environment.databaseUrl;
 
   getProducts() {
-    return this.http
-      .get<Record<string, Omit<IProduct, 'id'>> | null>(`${this.baseUrl}/products.json`)
-      .pipe(map((res) => Object.entries(res ?? {}).map(([id, product]) => ({ ...product, id }))));
+    return this.http.get(`${this.baseUrl}/products`);
   }
 
   addProduct(product: Omit<IProduct, 'id'>) {

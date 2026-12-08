@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { LucideEye, LucideEyeOff, LucidePackage } from '@lucide/angular';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { createSignupForm } from '../helpers/signup-form.factory';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
@@ -14,6 +14,7 @@ import { HttpErrorResponse } from '@angular/common/http';
   templateUrl: './signup.html',
 })
 export class Signup {
+  private router = inject(Router);
   private cdr = inject(ChangeDetectorRef);
   private authService = inject(AuthService);
   signupForm = createSignupForm();
@@ -26,13 +27,11 @@ export class Signup {
   }
 
   onSubmit() {
-    this.loading = true;
-
     if (this.signupForm.invalid) {
       this.signupForm.markAllAsTouched();
       return;
     }
-
+    this.loading = true;
     const payload = this.signupForm.getRawValue();
     this.authService.signup(payload).subscribe({
       next: (response) => {
@@ -40,7 +39,7 @@ export class Signup {
         this.loading = false;
         this.cdr.detectChanges();
         this.signupForm.reset();
-        //   will redirect to signin
+        this.router.navigate(['auth/signin']);
       },
       error: (error: HttpErrorResponse) => {
         toast.error(error.error.message);

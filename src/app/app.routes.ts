@@ -7,6 +7,10 @@ export const routes: Routes = [
     loadComponent: () => import('./workspace/auth/signup/signup').then((m) => m.Signup),
   },
   {
+    path: 'auth/signin',
+    loadComponent: () => import('./workspace/auth/signin/signin').then((m) => m.SignIn),
+  },
+  {
     path: '',
     component: Layout,
     children: [

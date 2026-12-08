@@ -14,8 +14,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 export class ProductListContainer implements OnInit {
   private productService = inject(ProductService);
   private cdr = inject(ChangeDetectorRef);
-  route = inject(ActivatedRoute);
-  router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   loading = false;
   error = '';
@@ -72,7 +72,8 @@ export class ProductListContainer implements OnInit {
 
     this.productService.getProducts().subscribe({
       next: (products) => {
-        this.products = products;
+        console.log(products);
+        // this.products = products;
         this.applyFilters();
         this.loading = false;
         this.cdr.detectChanges();

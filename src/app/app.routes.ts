@@ -3,6 +3,10 @@ import { Layout } from './shared/layout/layout';
 
 export const routes: Routes = [
   {
+    path: 'auth/signup',
+    loadComponent: () => import('./workspace/auth/signup/signup').then((m) => m.Signup),
+  },
+  {
     path: '',
     component: Layout,
     children: [
